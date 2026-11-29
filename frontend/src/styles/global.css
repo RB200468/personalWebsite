@@ -1,0 +1,16 @@
+/* Page-wide styles. Everything takes its colours from the theme tokens in themes.css. */
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-link);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
