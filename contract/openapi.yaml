@@ -16,6 +16,96 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Health"
+  /api/home:
+    get:
+      operationId: getHome
+      summary: Get the Home page intro text
+      tags:
+        - home
+      responses:
+        "200":
+          description: The intro text, as markdown. Empty when none has been written.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TextBlock"
+  /api/about:
+    get:
+      operationId: getAbout
+      summary: Get the About page text
+      tags:
+        - about
+      responses:
+        "200":
+          description: The About text, as markdown. Empty when none has been written.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TextBlock"
+  /api/posts:
+    get:
+      operationId: listPosts
+      summary: List published blog posts, newest first
+      description: Only Published posts are ever listed. Draft and Archived posts appear nowhere.
+      tags:
+        - posts
+      parameters:
+        - name: page
+          in: query
+          description: The page to return, starting at 1.
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: size
+          in: query
+          description: How many posts per page.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+      responses:
+        "200":
+          description: One page of posts. A page past the end has no items.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PostPage"
+        "400":
+          description: The page or size is not valid.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /api/posts/{slug}:
+    get:
+      operationId: getPost
+      summary: Get one published blog post
+      description: >
+        An unknown slug, a Draft post and an Archived post all give the same 404,
+        so the response cannot be used to tell them apart.
+      tags:
+        - posts
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The post.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
+        "404":
+          description: There is no published post with this slug.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     Health:
@@ -27,3 +117,79 @@ components:
           type: string
           enum:
             - UP
+    TextBlock:
+      type: object
+      required:
+        - content
+      properties:
+        content:
+          type: string
+          description: Markdown text.
+    PostSummary:
+      type: object
+      description: A post as shown in the list, without its body.
+      required:
+        - slug
+        - title
+        - summary
+        - publishedAt
+      properties:
+        slug:
+          type: string
+        title:
+          type: string
+        summary:
+          type: string
+        publishedAt:
+          type: string
+          format: date-time
+    Post:
+      type: object
+      required:
+        - slug
+        - title
+        - summary
+        - body
+        - publishedAt
+      properties:
+        slug:
+          type: string
+        title:
+          type: string
+        summary:
+          type: string
+        body:
+          type: string
+          description: Markdown text.
+        publishedAt:
+          type: string
+          format: date-time
+    PostPage:
+      type: object
+      required:
+        - items
+        - page
+        - size
+        - totalItems
+        - totalPages
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/PostSummary"
+        page:
+          type: integer
+        size:
+          type: integer
+        totalItems:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+    ApiError:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
