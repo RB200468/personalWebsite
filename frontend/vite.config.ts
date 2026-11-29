@@ -12,5 +12,8 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
+    // Without this, Vitest returns an empty string for `?raw` CSS imports, and the
+    // theme tests read the stylesheets that way.
+    css: { include: [/.+/] },
   },
 });

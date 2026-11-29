@@ -1,0 +1,56 @@
+/*
+  Colour tokens for each theme, switched by data-theme on <html>.
+  Every theme defines the same tokens. themes.test.ts checks they meet WCAG AA
+  contrast on both the page background and a surface. Keep values as 6-digit hex.
+*/
+
+/* Light is also the fallback when no data-theme is set. */
+:root,
+[data-theme="light"] {
+  --color-bg: #ffffff;
+  --color-surface: #f4f4f5;
+  --color-text: #18181b;
+  --color-text-muted: #52525b;
+  --color-link: #1d4ed8;
+  --color-border: #71717a;
+  --color-accent: #0f766e;
+  --color-focus-ring: #1d4ed8;
+}
+
+[data-theme="dark"] {
+  --color-bg: #111113;
+  --color-surface: #1c1c1f;
+  --color-text: #f4f4f5;
+  --color-text-muted: #a1a1aa;
+  --color-link: #60a5fa;
+  --color-border: #71717a;
+  --color-accent: #2dd4bf;
+  --color-focus-ring: #60a5fa;
+}
+
+/*
+  Atom One Dark. Muted text (published #7f848e) and border (published #5c6370)
+  are lightened to pass AA.
+*/
+[data-theme="atom-one-dark"] {
+  --color-bg: #282c34;
+  --color-surface: #21252b;
+  --color-text: #abb2bf;
+  --color-text-muted: #8f96a3;
+  --color-link: #61afef;
+  --color-border: #7f848e;
+  --color-accent: #98c379;
+  --color-focus-ring: #61afef;
+}
+
+/* Catppuccin Mocha. Border is Overlay1 rather than Overlay0, which is too faint on a surface. */
+[data-theme="catppuccin-mocha"] {
+  --color-bg: #1e1e2e;
+  --color-surface: #313244;
+  --color-text: #cdd6f4;
+  --color-text-muted: #a6adc8;
+  --color-link: #89b4fa;
+  --color-border: #7f849c;
+  --color-accent: #a6e3a1;
+  --color-focus-ring: #89b4fa;
+}

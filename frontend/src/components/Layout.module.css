@@ -1,12 +1,12 @@
-/* Colours come from system keywords until the theme variables exist. */
 .skipLink {
   position: absolute;
   left: 0.5rem;
   top: -4rem;
   padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
   border-radius: 0.5rem;
-  background: Canvas;
-  color: CanvasText;
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .skipLink:focus {
@@ -25,12 +25,11 @@
   border-radius: 0.25rem;
 }
 
+.navList a[aria-current="page"] {
+  color: var(--color-accent);
+}
+
 /* Skip link target only: it takes focus from code, so it needs no outline. */
 .main:focus {
   outline: none;
-}
-
-:global(a:focus-visible) {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
 }
