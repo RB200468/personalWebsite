@@ -1,11 +1,13 @@
-/* Lines up with the content column in Layout.module.css. */
+/* Lines up with the content column in Layout.module.css, with the same width rules. */
 .footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 65ch;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(65ch + 2rem);
   margin-inline: auto;
   padding: 2rem 1rem;
 }

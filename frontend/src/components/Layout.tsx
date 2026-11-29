@@ -14,7 +14,7 @@ export default function Layout() {
   }
 
   return (
-    <>
+    <div className={styles.page}>
       <a href="#main-content" className={styles.skipLink} onClick={skipToContent}>
         Skip to content
       </a>
@@ -39,6 +39,6 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
