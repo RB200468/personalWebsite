@@ -10,13 +10,13 @@ export default function HealthPage() {
   });
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <h1>Health check</h1>
       {health.isPending && <p role="status">Loading API status…</p>}
       {health.isError && (
         <p role="alert">Could not reach the API. Check that the backend is running.</p>
       )}
       {health.isSuccess && <p role="status">API status: {health.data.status}</p>}
-    </main>
+    </div>
   );
 }

@@ -69,13 +69,13 @@ describe("HealthPage", () => {
     expect(await screen.findByRole("alert")).toBeInTheDocument();
   });
 
-  it("uses a main landmark and a single h1", async () => {
+  it("has a single h1 and leaves the main landmark to the app shell", async () => {
     stubApi(healthyResponse());
     renderPage();
     await screen.findByText(/API status: UP/);
 
-    expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.queryByRole("main")).not.toBeInTheDocument();
   });
 
   it.each([

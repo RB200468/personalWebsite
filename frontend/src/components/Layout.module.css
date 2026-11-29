@@ -1,0 +1,36 @@
+/* Colours come from system keywords until the theme variables exist. */
+.skipLink {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: Canvas;
+  color: CanvasText;
+}
+
+.skipLink:focus {
+  top: 0.5rem;
+}
+
+.navList {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem;
+  list-style: none;
+}
+
+.navList a {
+  border-radius: 0.25rem;
+}
+
+/* Skip link target only: it takes focus from code, so it needs no outline. */
+.main:focus {
+  outline: none;
+}
+
+:global(a:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
