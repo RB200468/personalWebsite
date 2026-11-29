@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import globalCss from "./global.css?raw";
+import footerCss from "../components/Footer.module.css?raw";
 import layoutCss from "../components/Layout.module.css?raw";
 
 function withoutComments(css: string) {
@@ -54,15 +55,42 @@ describe("base typography", () => {
 });
 
 describe("content column", () => {
-  it("centres main in one column about 65ch wide with side padding", () => {
-    const main = rule(layoutCss, ".main");
-    expect(main).toMatch(/max-width:\s*65ch/);
-    expect(main).toMatch(/margin-inline:\s*auto/);
-    expect(main).toMatch(/padding:\s*[\d.]+rem\s+[\d.]+rem/);
+  // In the page's flex column, an item with auto side margins shrinks to its content.
+  // width: 100% stops that, and border-box with the extra 2rem keeps 65ch of text beside the padding.
+  it.each([
+    ["main", layoutCss, ".main"],
+    ["footer", footerCss, ".footer"],
+  ])("centres the %s in one column 65ch wide, with the side padding outside it", (_name, css, selector) => {
+    const column = rule(css, selector);
+    expect(column).toMatch(/(^|[\s;])width:\s*100%/);
+    expect(column).toMatch(/max-width:\s*calc\(65ch \+ 2rem\)/);
+    expect(column).toMatch(/box-sizing:\s*border-box/);
+    expect(column).toMatch(/margin-inline:\s*auto/);
+    expect(column).toMatch(/padding:\s*[\d.]+rem\s+1rem/);
   });
 
   it("wraps long words so content reflows without horizontal scrolling (WCAG 1.4.10)", () => {
     expect(rule(layoutCss, ".main")).toMatch(/overflow-wrap:\s*break-word/);
+  });
+});
+
+describe("footer position", () => {
+  it("makes the page at least as tall as the window, with a fallback for older browsers", () => {
+    const page = rule(layoutCss, ".page");
+    expect(page).toMatch(/display:\s*flex/);
+    expect(page).toMatch(/flex-direction:\s*column/);
+    // Both declarations must be there, 100vh first so browsers without dvh still get it.
+    expect(page).toMatch(/min-height:\s*100vh;\s*min-height:\s*100dvh/);
+  });
+
+  it("lets main grow to fill the space, which pushes the footer down on short pages", () => {
+    expect(rule(layoutCss, ".main")).toMatch(/(^|[\s;])flex:\s*1/);
+  });
+
+  it("scrolls the footer with the page: nothing is fixed or sticky", () => {
+    for (const css of [layoutCss, footerCss]) {
+      expect(withoutComments(css)).not.toMatch(/position:\s*(fixed|sticky)/);
+    }
   });
 });
 

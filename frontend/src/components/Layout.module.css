@@ -31,9 +31,23 @@
   color: var(--color-accent);
 }
 
-/* One centred column. The side padding keeps text off the screen edge on narrow screens. */
+/* A column at least as tall as the window. main grows to fill it, so the footer
+   sits at the bottom of short pages and follows the content on long ones. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* One centred column of 65ch of text. The side padding keeps text off the screen edge on narrow screens.
+   Inside the flex column, auto margins would shrink the item to its content, hence width: 100%.
+   border-box plus the extra 2rem keeps the text 65ch wide beside the padding. */
 .main {
-  max-width: 65ch;
+  flex: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(65ch + 2rem);
   margin-inline: auto;
   padding: 2rem 1rem;
   overflow-wrap: break-word;

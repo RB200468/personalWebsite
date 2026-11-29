@@ -30,6 +30,17 @@ describe("app shell", () => {
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
+  it("keeps the header, main and footer together in one page container", () => {
+    renderApp();
+
+    const container = screen.getByRole("main").parentElement;
+    // The class is the one that makes the page at least as tall as the window.
+    expect(container?.className).toMatch(/page/);
+    expect(container).toContainElement(screen.getByRole("banner"));
+    expect(container).toContainElement(screen.getByRole("contentinfo"));
+    expect(container?.lastElementChild).toBe(screen.getByRole("contentinfo"));
+  });
+
   it("shows the contact links in the footer", () => {
     renderApp();
 
