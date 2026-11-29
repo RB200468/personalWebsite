@@ -30,10 +30,24 @@ describe("app shell", () => {
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
-  it("leaves the footer empty for now", () => {
+  it("shows the contact links in the footer", () => {
     renderApp();
 
-    expect(screen.getByRole("contentinfo")).toBeEmptyDOMElement();
+    const footer = within(screen.getByRole("contentinfo"));
+    expect(
+      footer.getByRole("list", { name: "Contact" }),
+    ).toBeInTheDocument();
+    expect(footer.getAllByRole("link")).toHaveLength(3);
+  });
+
+  it("reaches the contact links by keyboard, after the nav", async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    // Skip link, then Home, About, Blog, then the three contact links.
+    for (let press = 0; press < 7; press++) await user.tab();
+
+    expect(screen.getByRole("link", { name: "Email" })).toHaveFocus();
   });
 
   it("has a skip link as the first focusable element that moves focus to main", async () => {

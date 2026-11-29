@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import type { MouseEvent } from "react";
 import { NavLink, Outlet } from "react-router";
+import Footer from "./Footer";
 import styles from "./Layout.module.css";
 
 export default function Layout() {
@@ -37,7 +38,7 @@ export default function Layout() {
       <main id="main-content" ref={mainRef} tabIndex={-1} className={styles.main}>
         <Outlet />
       </main>
-      <footer />
+      <Footer />
     </>
   );
 }

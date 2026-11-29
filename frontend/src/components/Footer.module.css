@@ -1,0 +1,21 @@
+/* Lines up with the content column in Layout.module.css. */
+.footer {
+  max-width: 65ch;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+/* Contact links are small accents, so they use the mono font. */
+.contactList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+}
+
+.contactList a {
+  border-radius: var(--radius);
+}
