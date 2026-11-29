@@ -1,5 +1,10 @@
 /* Lines up with the content column in Layout.module.css. */
 .footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   max-width: 65ch;
   margin-inline: auto;
   padding: 2rem 1rem;

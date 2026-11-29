@@ -1,5 +1,6 @@
 import { contactLinks } from "../config/contactLinks";
 import styles from "./Footer.module.css";
+import ThemeSelector from "./ThemeSelector";
 
 export default function Footer() {
   return (
@@ -11,6 +12,7 @@ export default function Footer() {
           </li>
         ))}
       </ul>
+      <ThemeSelector />
     </footer>
   );
 }

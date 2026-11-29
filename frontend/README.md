@@ -25,6 +25,8 @@ Page content sits in one centred column of about 65 characters, set on `main` in
 
 Colours are CSS custom properties in `src/styles/themes.css`, switched by a `data-theme` attribute on `<html>`: `light` (also the fallback), `dark`, `atom-one-dark` and `catppuccin-mocha`. Every theme defines the same tokens. Component CSS uses only `var(--color-…)` tokens and never hard-codes a colour. `src/styles/themes.test.ts` enforces this and checks the contrast below.
 
+The theme selector is a native `select` in the footer. On a first visit the theme follows the OS (`prefers-color-scheme`). A choice is saved in `localStorage` under `theme`, and a blocked or unknown saved value falls back to the OS. A small inline script in `index.html` sets `data-theme` before the first paint so there is no flash. It repeats the storage key and theme ids from `src/theme/themes.ts`, so change them in both places. `src/theme/inlineScript.test.ts` runs the real script and fails if the two drift apart.
+
 WCAG 2.2 AA contrast ratios, on the page background / on a surface. Text, links and accent need 4.5:1. Borders and focus rings need 3:1.
 
 | Theme | text | text-muted | link | accent | border | focus-ring |

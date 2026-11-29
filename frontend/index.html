@@ -4,6 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Personal website</title>
+    <!--
+      Sets the theme before the first paint, so there is no flash of the wrong one.
+      The key and theme ids must match src/theme/themes.ts (inlineScript.test.ts checks this).
+    -->
+    <script>
+      (function () {
+        var themes = ["light", "dark", "atom-one-dark", "catppuccin-mocha"];
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (error) {
+          // Blocked storage: treat it as nothing saved.
+        }
+        if (themes.indexOf(theme) === -1) {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
