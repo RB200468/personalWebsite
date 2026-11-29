@@ -40,14 +40,29 @@ describe("app shell", () => {
     expect(footer.getAllByRole("link")).toHaveLength(3);
   });
 
-  it("reaches the contact links by keyboard, after the nav", async () => {
+  it("reaches the contact links and then the theme selector by keyboard, after the nav", async () => {
     const user = userEvent.setup();
     renderApp();
 
-    // Skip link, then Home, About, Blog, then the three contact links.
-    for (let press = 0; press < 7; press++) await user.tab();
+    // Tab until the last contact link has focus, so adding links does not break this test.
+    const email = screen.getByRole("link", { name: "Email" });
+    for (let press = 0; press < 20 && document.activeElement !== email; press++) {
+      await user.tab();
+    }
+    expect(email).toHaveFocus();
 
-    expect(screen.getByRole("link", { name: "Email" })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("combobox", { name: "Theme" })).toHaveFocus();
+  });
+
+  it("puts the theme selector in the footer", () => {
+    renderApp();
+
+    expect(
+      within(screen.getByRole("contentinfo")).getByRole("combobox", {
+        name: "Theme",
+      }),
+    ).toBeInTheDocument();
   });
 
   it("has a skip link as the first focusable element that moves focus to main", async () => {

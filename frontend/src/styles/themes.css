@@ -7,6 +7,7 @@
 /* Light is also the fallback when no data-theme is set. */
 :root,
 [data-theme="light"] {
+  color-scheme: light;
   --color-bg: #ffffff;
   --color-surface: #f4f4f5;
   --color-text: #18181b;
@@ -18,6 +19,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --color-bg: #111113;
   --color-surface: #1c1c1f;
   --color-text: #f4f4f5;
@@ -33,6 +35,7 @@
   are lightened to pass AA.
 */
 [data-theme="atom-one-dark"] {
+  color-scheme: dark;
   --color-bg: #282c34;
   --color-surface: #21252b;
   --color-text: #abb2bf;
@@ -45,6 +48,7 @@
 
 /* Catppuccin Mocha. Border is Overlay1 rather than Overlay0, which is too faint on a surface. */
 [data-theme="catppuccin-mocha"] {
+  color-scheme: dark;
   --color-bg: #1e1e2e;
   --color-surface: #313244;
   --color-text: #cdd6f4;
