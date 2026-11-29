@@ -1,9 +1,32 @@
-/* Page-wide styles. Everything takes its colours from the theme tokens in themes.css. */
+/* Page-wide styles. Colours come from the theme tokens in themes.css. */
+
+:root {
+  /* The fonts are self-hosted, see main.tsx. The system stacks are the fallback while they load. */
+  --font-text: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 0.5rem;
+}
 
 body {
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
 }
 
 a {

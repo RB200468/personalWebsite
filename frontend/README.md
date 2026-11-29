@@ -15,6 +15,12 @@ Run these in `frontend/`.
 | Production build | `npm run build` |
 | Regenerate the API client | `npm run generate` |
 
+## Fonts and layout
+
+Inter (text) and JetBrains Mono (code and small accents) are self-hosted through the `@fontsource` packages, imported in `src/main.tsx`. Only the latin subset of the weights in use ships: Inter 400 and 600, JetBrains Mono 400. If you use another weight, import its CSS in `main.tsx`. `src/styles/fonts.build.test.ts` builds the app and fails if any other font file ships or any CSS or HTML points at an external host.
+
+Page content sits in one centred column of about 65 characters, set on `main` in `src/components/Layout.module.css`. Text sizes use `rem` so they scale with the browser's text size.
+
 ## Themes
 
 Colours are CSS custom properties in `src/styles/themes.css`, switched by a `data-theme` attribute on `<html>`: `light` (also the fallback), `dark`, `atom-one-dark` and `catppuccin-mocha`. Every theme defines the same tokens. Component CSS uses only `var(--color-…)` tokens and never hard-codes a colour. `src/styles/themes.test.ts` enforces this and checks the contrast below.
